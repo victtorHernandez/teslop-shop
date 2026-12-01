@@ -1,13 +1,13 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { TesloShopApp } from "../../src/assets/TesloShopApp";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Teslo Shop" },
+    { name: "description", content: "Teslo Shop" },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return <TesloShopApp />;
 }
