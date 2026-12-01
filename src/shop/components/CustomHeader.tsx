@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent } from 'react';
-import { Search } from 'lucide-react';
+import { Search, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link, useParams, useSearchParams } from 'react-router';
@@ -7,10 +7,14 @@ import { cn } from '@/lib/utils';
 import { CustomLogo } from '@/components/custom/CustomLogo';
 
 import { useAuthStore } from '@/auth/store/auth.store';
+import { useCartStore } from '@/shop/store/cart.store';
 
 export const CustomHeader = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { authStatus, isAdmin, logout } = useAuthStore();
+  const cartCount = useCartStore((state) =>
+    state.items.reduce((count, item) => count + item.quantity, 0)
+  );
 
   const { gender } = useParams();
 
@@ -96,6 +100,25 @@ export const CustomHeader = () => {
 
             <Button variant="ghost" size="icon" className="md:hidden">
               <Search className="h-5 w-5" />
+            </Button>
+
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              className="relative"
+            >
+              <Link
+                to="/cart"
+                aria-label={`Carrito: ${cartCount} ${cartCount === 1 ? 'producto' : 'productos'}`}
+              >
+                <ShoppingCart className="h-5 w-5" />
+                {cartCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-primary-foreground">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
             </Button>
 
             {authStatus === 'not-authenticated' ? (

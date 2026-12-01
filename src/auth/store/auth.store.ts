@@ -36,8 +36,6 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 
   // Actions
   login: async (email: string, password: string) => {
-    console.log({ email, password });
-
     try {
       const data = await loginAction(email, password);
       localStorage.setItem('token', data.token);
@@ -45,8 +43,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       set({ user: data.user, token: data.token, authStatus: 'authenticated' });
 
       return true;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (error) {
+    } catch {
       localStorage.removeItem('token');
       set({ user: null, token: null, authStatus: 'not-authenticated' });
       return false;
@@ -67,11 +64,10 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
         authStatus: 'authenticated',
       });
       return true;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (error) {
+    } catch {
       set({
-        user: undefined,
-        token: undefined,
+        user: null,
+        token: null,
         authStatus: 'not-authenticated',
       });
 

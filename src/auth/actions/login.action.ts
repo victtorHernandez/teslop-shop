@@ -5,17 +5,10 @@ export const loginAction = async (
   email: string,
   password: string
 ): Promise<AuthResponse> => {
-  try {
-    const { data } = await tesloApi.post<AuthResponse>('/auth/login', {
-      email,
-      password,
-    });
+  const { data } = await tesloApi.post<AuthResponse>('/auth/login', {
+    email: email.trim().toLowerCase(),
+    password,
+  });
 
-    // console.log(data);
-
-    return data;
-  } catch (error) {
-    console.log(error);
-    throw error;
-  }
+  return data;
 };
