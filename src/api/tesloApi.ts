@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 export const API_URL =
-  import.meta.env.VITE_API_URL || 'https://teslop-shop-react.onrender.com';
+  (import.meta.env.VITE_API_URL || 'https://teslop-shop-react.onrender.com')
+    .replace(/\/api\/?$/, '')
+    .replace(/\/$/, '');
 
 const tesloApi = axios.create({
   baseURL: `${API_URL}/api`,
